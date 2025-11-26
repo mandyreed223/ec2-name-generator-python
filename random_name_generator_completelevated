@@ -1,0 +1,49 @@
+import random
+import string
+
+def generate_ec2_names():
+    # List of departments allowed to use this generator
+    allowed_departments = ["marketing", "accounting", "finops"]
+
+    # Ask the user how many EC2 names they want to generate
+    ec2_instances = int(input("How many EC2 instances do you wish to name?\n"))
+
+    # Ask the user what department they are from
+    department_name = input("Enter your department (Marketing, Accounting, FinOps): ")
+
+    # Convert department input to lowercase for easy comparison
+    department_name_lower = department_name.lower()
+
+    # Check if the department is allowed to use this generator
+    if department_name_lower not in allowed_departments:
+        print("This department is not approved to use the EC2 Name Generator.")
+        return []  # Return an empty list if department is invalid
+
+    # Create a list to store all EC2 names
+    ec2_name_list = []
+
+    # Loop as many times as the number of EC2 instances requested
+    for i in range(ec2_instances):
+        # Generate 6 random uppercase letters
+        random_letters = ''.join(random.choices(string.ascii_uppercase, k=6))
+        # Generate 3 random digits
+        random_digits = ''.join(random.choices(string.digits, k=3))
+        # Build the final EC2 name using department + random characters
+        ec2_name = department_name_lower.capitalize() + "-" + random_letters + random_digits
+        # Add the generated name to the list
+        ec2_name_list.append(ec2_name)
+
+    # Return the list of all generated EC2 names
+    return ec2_name_list
+
+# -----------------------------
+# Execute the Function and print names
+# -----------------------------
+names = generate_ec2_names()
+
+# Only print if the list is not empty
+if names:
+    print("\nGenerated EC2 Names:")
+    for name in names:
+        print(name)
+
